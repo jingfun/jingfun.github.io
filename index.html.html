@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>凱柏 CPV-750 教學與維修檢測系統</title>
+    <style>
+        body { font-family: '微軟正黑體', Arial, sans-serif; background-color: #f4f4f9; padding: 20px; color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #0056b3; text-align: center; margin-bottom: 30px; }
+        .section { margin-bottom: 25px; padding: 20px; background: #eef2f5; border-radius: 8px; border-left: 5px solid #0056b3; }
+        h3 { margin-top: 0; color: #004085; }
+        select, input[type="text"], input[type="file"] { width: 100%; padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #ccc; margin-top: 10px; box-sizing: border-box; }
+        .btn { display: inline-block; background-color: #0056b3; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 15px; font-size: 15px; }
+        .btn:hover { background-color: #004085; }
+        .add-part-box { background: #ffffff; padding: 15px; border-radius: 6px; border: 1px dashed #0056b3; margin-top: 15px; }
+        .image-display { text-align: center; margin-top: 20px; background: #fff; padding: 15px; border-radius: 5px; border: 1px solid #ddd; }
+        .image-display img { max-width: 100%; max-height: 350px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .video-container { text-align: center; background: #000; padding: 10px; border-radius: 5px; margin-top: 15px; }
+        .form-link { display: block; text-align: center; margin-top: 20px; padding: 15px; background: #28a745; color: white; text-decoration: none; font-weight: bold; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .form-link:hover { background: #218838; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>凱柏 CPV-750 維修教學系統</h1>
+
+    <div class="section">
+        <h3>1. 設備與零件展示</h3>
+        <label for="partSelect">目前查看的項目：</label>
+        <select id="partSelect" onchange="updateImage()">
+            <option value="cpv750">凱柏 CPV-750 主機</option>
+            <option value="partA">(a) 平行塊</option>
+            <option value="partB">(b) 刀桿</option>
+            <option value="partC">(c) 筒夾</option>
+            <option value="partD">(d) 虎鉗鉗口</option>
+            <option value="partE">(e) X-Y工作平台</option>
+            <option value="partF">(f) 刀長設定器</option>
+            <option value="partG">(g) 高度設定器</option>
+            <option value="partH">(h) 卡尺</option>
+            <option value="partI">(i) X-Y-Z軸防塵蓋</option>
+            <option value="partJ">(j) 主軸</option>
+            <option value="partK">(k) 操控面板</option>
+        </select>
+
+        <div class="add-part-box">
+            <strong style="color: #0056b3;">➕ 新增自訂備件/工具</strong>
+            <input type="text" id="newPartName" placeholder="請輸入新零件/工具名稱">
+            <label style="display:block; margin-top:10px; font-size:14px; color:#666;">上傳零件照片：</label>
+            <input type="file" id="newPartImg" accept="image/*">
+            <button class="btn" onclick="addNewPart()">將此零件加入選單</button>
+        </div>
+
+        <div class="image-display">
+            <img id="partImage" src="cpv-750整機.jpg" alt="請確認照片是否放在同一資料夾">
+            <p id="partDescription" style="color:#444; font-weight:bold; font-size:16px; margin-top:10px;">目前顯示：凱柏 CPV-750 主機 - 具備高剛性與穩定性</p>
+        </div>
+    </div>
+
+    <div class="section">
+    <h3>2. 除鏽保養示範</h3>
+    <p style="color: #666; font-size: 14px; margin-bottom: 0;">請觀看下方 YouTube 教學影片：</p>
+    <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin-top: 15px;">
+        <iframe 
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+            src="https://youtube.com/shorts/0pEvzSq7ngs?feature=share" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+    <div class="section">
+        <h3>3. 班級日常維護單</h3>
+        <p style="font-size: 14px; color: #666;">※ 觀看影片後，請選擇您所屬的班級並進入專屬維護表單。</p>
+        <label for="classSelect">請選擇您所屬的班級：</label>
+        <select id="classSelect">
+            <option value="">請選擇班級...</option>
+            <option value="classA">甲班</option>
+            <option value="classB">乙班</option>
+            <option value="classC">丙班</option>
+        </select>
+        <a id="generateFormBtn" class="form-link" onclick="generateForm()">進入專屬日常維護表單</a>
+    </div>
+
+</div>
+
+<script>
+    // 零件與照片資料庫
+    const images = {
+        "cpv750": { src: "cpv-750整機.jpg", text: "凱柏 CPV-750 主機 - 具備高剛性與穩定性" },
+        "partA": { src: "平行塊照片.jpg", text: "(a) 平行塊 - 用於工件架高與平行基準" },
+        "partB": { src: "刀桿照片.jpg", text: "(b) 刀桿 - 規格 BT-40" },
+        "partC": { src: "筒夾照片.jpg", text: "(c) 筒夾 - 夾持銑刀之用" },
+        "partD": { src: "虎鉗鉗口照片.jpg", text: "(d) 虎鉗鉗口 - 固定工件" },
+        "partE": { src: "x-y工作臺.jpg", text: "(e) X-Y工作平台 - 需保持清潔，為日常除鏽與上油保養的重點區域" },
+        "partF": { src: "刀長設定器照片.jpg", text: "(f) 刀長設定器 - 量測刀具長度補正" },
+        "partG": { src: "高度設定器照片.jpg", text: "(g) 高度設定器 - 設定Z軸工件零點" },
+        "partH": { src: "卡尺照片.jpg", text: "(h) 卡尺 - 精密量測工具" },
+        "partI": { src: "防塵蓋照片.jpg", text: "(i) X-Y-Z軸防塵蓋 - 保護滑軌與螺桿免受切屑影響" },
+        "partJ": { src: "主軸.jpg", text: "(j) 主軸 - 精度核心，除鏽與清潔時嚴禁溶劑流入內部" },
+        "partK": { src: "操控面板.jpg", text: "(k) 操控面板 - 執行除鏽保養前，務必確認機台已停止並按下緊急停止鈕" }
+    };
+
+    function updateImage() {
+        let selectedValue = document.getElementById("partSelect").value;
+        document.getElementById("partImage").src = images[selectedValue].src;
+        document.getElementById("partDescription").innerText = "目前顯示：" + images[selectedValue].text;
+    }
+
+    function addNewPart() {
+        let nameInput = document.getElementById("newPartName");
+        let fileInput = document.getElementById("newPartImg");
+        let name = nameInput.value.trim();
+        
+        if (!name) { alert("請輸入零件名稱！"); return; }
+        if (fileInput.files.length === 0) { alert("請選擇並上傳該零件的照片！"); return; }
+        
+        let file = fileInput.files[0];
+        let localImageUrl = URL.createObjectURL(file);
+        let newPartId = "custom_" + Date.now();
+        
+        images[newPartId] = { src: localImageUrl, text: name + " (自訂新增項目)" };
+        
+        let select = document.getElementById("partSelect");
+        let option = document.createElement("option");
+        option.value = newPartId;
+        option.text = "★ " + name; 
+        select.add(option);
+        
+        select.value = newPartId;
+        updateImage();
+        
+        nameInput.value = "";
+        fileInput.value = "";
+        alert("成功新增零件：「" + name + "」！");
+    }
+
+    function generateForm() {
+        let classValue = document.getElementById("classSelect").value;
+        let classSelectElement = document.getElementById("classSelect");
+        let classText = classSelectElement.options[classSelectElement.selectedIndex].text;
+
+        if (!classValue) {
+            alert("請先選擇您所屬的【班級】，才能進入專屬的維護單！");
+            return;
+        }
+
+        // 開啟另一個檔案，並把班級名稱當作參數傳過去
+        window.open("daily_maintenance.html?class=" + encodeURIComponent(classText), "_blank");
+    }
+</script>
+
+</body>
+</html>

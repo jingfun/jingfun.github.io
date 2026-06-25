@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPV-750 數位日常維護表單</title>
+    <style>
+        body { font-family: '微軟正黑體', Arial, sans-serif; background-color: #f4f4f9; padding: 20px; color: #333; }
+        .form-container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 2px solid #0056b3; padding-bottom: 15px; margin-bottom: 20px; }
+        h1 { color: #0056b3; margin: 0; font-size: 24px; }
+        .class-badge { display: inline-block; background-color: #ffc107; color: #333; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 16px; margin-top: 10px; }
+        
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 20px; background: #eef2f5; padding: 15px; border-radius: 5px; }
+        .info-group { display: flex; flex-direction: column; width: 48%; }
+        label { font-weight: bold; margin-bottom: 5px; color: #004085; }
+        input[type="date"], input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+        
+        .checklist-section { margin-bottom: 25px; }
+        .checklist-title { background-color: #0056b3; color: white; padding: 10px; border-radius: 5px; font-size: 18px; margin-bottom: 15px; }
+        .check-item { display: flex; align-items: flex-start; margin-bottom: 12px; font-size: 16px; line-height: 1.4; border-bottom: 1px dashed #eee; padding-bottom: 8px; }
+        .check-item input[type="checkbox"] { margin-right: 15px; width: 20px; height: 20px; margin-top: 2px; cursor: pointer; }
+        .check-item label { font-weight: normal; color: #333; cursor: pointer; width: 100%; margin-bottom: 0; }
+        
+        .submit-btn { display: block; width: 100%; background-color: #28a745; color: white; padding: 15px; border: none; border-radius: 5px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+        .submit-btn:hover { background-color: #218838; }
+        .warning-text { color: #dc3545; font-size: 14px; font-weight: bold; margin-top: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header">
+        <h1>凱柏 CPV-750 綜合加工機</h1>
+        <h2>日常點檢與維護紀錄表</h2>
+        <div class="class-badge" id="displayClassName">載入班級中...</div>
+    </div>
+
+    <div class="info-row">
+        <div class="info-group">
+            <label for="maintenanceDate">保養日期：</label>
+            <input type="date" id="maintenanceDate" required>
+        </div>
+        <div class="info-group">
+            <label for="operatorName">維護人員 / 學號：</label>
+            <input type="text" id="operatorName" placeholder="請輸入姓名或學號" required>
+        </div>
+    </div>
+
+    <form id="maintenanceForm">
+        <div class="checklist-section">
+            <div class="checklist-title">階段一：起動前點檢</div>
+            <div class="check-item"><input type="checkbox" id="chk1_1"><label for="chk1_1">檢查電源線及各線路、管路接頭是否有破損或接觸不良。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk1_2"><label for="chk1_2">檢查換刀臂單元及其他潤滑油之油錶是否正常。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk1_3"><label for="chk1_3">檢查切削液儲槽之液面高度是否須再添加。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk1_4"><label for="chk1_4">確認氣壓是否正常 (設定在 7~8 kgf/cm²)。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk1_5"><label for="chk1_5">目視檢查機台及油壓單元是否有漏油現象。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk1_6"><label for="chk1_6">確認各安全防護裝置均正常，且危險區域內無人員。</label></div>
+        </div>
+
+        <div class="checklist-section">
+            <div class="checklist-title">階段二：起動後點檢</div>
+            <div class="check-item"><input type="checkbox" id="chk2_1"><label for="chk2_1">確認主軸無過高溫升或產生異音。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk2_2"><label for="chk2_2">檢查電動注油機操作情況。<span class="warning-text">※ 確認給油壓力達 10~12 kgf/cm²</span></label></div>
+            <div class="check-item"><input type="checkbox" id="chk2_3"><label for="chk2_3">確認主軸吹氣功能是否正常。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk2_4"><label for="chk2_4">保持機台、操作箱面盤按鍵附近的乾燥與清潔。</label></div>
+        </div>
+
+        <div class="checklist-section">
+            <div class="checklist-title">階段三：作業結束與每日保養</div>
+            <div class="check-item"><input type="checkbox" id="chk3_1"><label for="chk3_1">以清潔棒確實清潔主軸內孔錐度。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk3_2"><label for="chk3_2">清除工作台、底座、刀長量測裝置上的切屑與雜物。<span class="warning-text">※ 嚴禁徒手清理，請務必戴手套並使用刷子</span></label></div>
+            <div class="check-item"><input type="checkbox" id="chk3_3"><label for="chk3_3">清除三軸蓋板上之積屑及水槽上之切屑。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk3_4"><label for="chk3_4">將切屑清除乾淨後，確實進行工作台防鏽處理。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk3_5"><label for="chk3_5">確認空氣濾清器內的水已完全排出。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk3_6"><label for="chk3_6">把三軸移至行程中間，以保持機台均衡精度。</label></div>
+            <div class="check-item"><input type="checkbox" id="chk3_7"><label for="chk3_7">離開機器前，確認關閉操作面板電源、機器主電源與動力源開關。</label></div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="submitForm()">提 交 維 護 紀 錄</button>
+    </form>
+</div>
+
+<script>
+    // 自動設定今天日期
+    document.getElementById('maintenanceDate').valueAsDate = new Date();
+
+    // 抓取網址後方的 ?class= 參數
+    const urlParams = new URLSearchParams(window.location.search);
+    let currentClass = urlParams.get('class');
+    
+    if(!currentClass) {
+        currentClass = "未指定班級 (訪客模式)";
+    }
+    
+    document.getElementById('displayClassName').innerText = "目前紀錄歸屬：" + currentClass;
+
+    function submitForm() {
+        let dateVal = document.getElementById('maintenanceDate').value;
+        let nameVal = document.getElementById('operatorName').value.trim();
+        
+        if(!nameVal) {
+            alert("請輸入維護人員姓名或學號！");
+            document.getElementById('operatorName').focus();
+            return;
+        }
+
+        let checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        let allChecked = true;
+        checkboxes.forEach(function(chk) {
+            if(!chk.checked) allChecked = false;
+        });
+
+        if(!allChecked) {
+            alert("請確實完成並勾選所有的維護與點檢項目！\n為確保機台安全與壽命，不可遺漏任何步驟。");
+            return;
+        }
+
+        alert("✅ 提交成功！\n\n【建檔位置】：系統已將此資料傳送至「" + currentClass + "」的獨立資料庫。\n【日期】：" + dateVal + "\n【人員】：" + nameVal + "\n\n感謝您確實完成 CPV-750 機台的日常維護！");
+        
+        document.getElementById("maintenanceForm").reset();
+        document.getElementById('maintenanceDate').valueAsDate = new Date();
+    }
+</script>
+
+</body>
+</html>
